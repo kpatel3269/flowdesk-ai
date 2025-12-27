@@ -1,57 +1,52 @@
 # FlowDesk AI — AI-powered ticket triage + multi-step workflows (MVP)
 
-A startup-style MVP that:
-- turns messy inbound requests into structured tickets,
-- routes them through multi-step approval workflows (human-in-the-loop),
-- logs every action (audit trail),
-- shows dashboards with basic analytics.
+**Tech Stack:** Next.js • FastAPI • PostgreSQL • Redis • Celery • Docker • JWT/RBAC  
+**Highlights:** AI triage • Workflow engine • Async jobs • Audit trail • Dashboards
+
+FlowDesk AI is a startup-style workflow/ticketing MVP that turns unstructured requests into structured tickets, routes them through approval-based workflows, and tracks activity end-to-end with audit logs and analytics.
 
 ## Quick start (Docker)
-
-1) Install Docker Desktop  
-2) From the repo root:
 
 ```bash
 cp .env.example .env
 docker compose up --build
 ```
 
-- Web: http://localhost:3000  
-- API: http://localhost:8000/docs  
+* Web: [http://localhost:3000](http://localhost:3000)
+* API Docs: [http://localhost:8000/docs](http://localhost:8000/docs)
 
-Default admin is seeded on first boot:
-- Email: `admin@flowdesk.local`
-- Password: `admin123`
+> Demo credentials are provided in `.env.example` for local development.
 
-> Change these in `.env` before showing recruiters.
+## What to demo (2 minutes)
 
-## Demo script (2 minutes)
-1) Login as admin  
-2) Create a Workflow (e.g., “IT Access Request”: Approval → Fulfillment)  
-3) Add a few “Docs” (policies/FAQs)  
-4) Create a Ticket (as requester) with a messy message  
-5) Click “AI Triage” → watch category/priority/workflow suggestion  
-6) Assign workflow → run approval → approve/advance steps  
-7) Dashboard shows counts + throughput
+1. Log in as admin
+2. Create a workflow (e.g., “IT Access Request”: Approval → Fulfillment)
+3. Create a ticket with an unstructured message
+4. Run **AI Triage** → generates category/priority + suggested title/response
+5. Assign workflow → move through steps → review audit trail
+6. View dashboard metrics (counts by status/priority)
 
-## Optional: real AI
-By default, the app uses a safe **stub triage** (no external calls).
-If you want real LLM triage, set:
+## AI mode
 
-- `AI_PROVIDER=openai`
-- `OPENAI_API_KEY=...`
+* Default: safe stub triage (no external calls)
+* Real LLM triage:
 
-(Uses HTTPS via `httpx` — no extra SDK required.)
+  * `AI_PROVIDER=openai`
+  * `OPENAI_API_KEY=...`
 
 ## Repo structure
-- `apps/api` — FastAPI + SQLModel + JWT Auth + RBAC + Workflow engine + Audit logs
-- `apps/worker` — Celery worker for async tasks (triage, SLA checks, notifications)
-- `apps/web` — Next.js (App Router) + TypeScript UI + dashboard charts
-- `docker-compose.yml` — Postgres + Redis + services
 
-## Tech highlights (what to say in interviews)
-- Multi-tenant-ready patterns (org_id fields + RBAC)
-- Async background jobs (Celery + Redis)
-- Workflow engine with approvals + audit trail
-- Simple RAG-like “doc hints” + citations
-- Dockerized local dev + reproducible environment
+* `apps/api` — FastAPI APIs, JWT auth/RBAC, workflow engine, audit logging
+* `apps/worker` — Celery worker for async jobs (triage, SLA checks, notifications)
+* `apps/web` — Next.js UI + dashboard charts
+* `docker-compose.yml` — Postgres + Redis + services
+
+## Technical notes
+
+* Workflow engine with step transitions + approvals
+* Async job processing with retries (Celery + Redis)
+* Relational model in Postgres with indexes + pagination
+* Dockerized dev environment for reproducible setup
+
+
+
